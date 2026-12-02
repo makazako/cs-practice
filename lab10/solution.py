@@ -8,27 +8,28 @@ def rectangle(matrix, row_start, row_stop, column_start, column_stop):
         row[column_start:column_stop]
         for row in matrix[row_start:row_stop]
     ]
-m = make_table(3, 4)
-print(m)
-print(rectangle(m, 1, 3, 1, 3))
+m = make_table(4,2)
 
 def replace_rectangle(matrix, row_start, row_stop, column_start, column_stop, value):
     for i in range(row_start, row_stop):
         for j in range(column_start, column_stop):
             matrix[i][j] = value
     return matrix
-print(replace_rectangle(m, 1, 3, 1, 3, 99))
+
 
 def matrix_vector_product(matrix, vector):
     return (np.array(matrix) @ np.array(vector)).tolist()
 
-print(matrix_vector_product(m, np.array([1, 2, 3, 4])))
+
 
 def matrix_multiply(left, right):
+    return (np.array(left) * np.array(right)).tolist()
+
+def matrix_multiply1(left, right):
     return (np.array(left) @ np.array(right)).tolist()
 
-print(matrix_multiply(m, np.array([[1, 2], [3, 4], [5, 6], [7, 8]])))
-
+print(matrix_multiply(m, np.array([[1, 2], [3, 4], [5, 6], [7, 8]]).tolist()))
+print(matrix_multiply1(m, np.array([[1, 2], [3, 4], [5, 6], [7, 8]]).tolist()))
 def transpose_matrix(matrix):
     return (np.array(matrix).T).tolist()
 
